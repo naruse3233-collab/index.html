@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Naruse Portfolioは、企業の魅力を伝えるWebサイトを企画から制作・運用まで支援します。">
+    <title>Naruse Portfolio | 企業の価値を伝えるWeb制作</title>
+    <style>
+        :root {
+            --navy: #102a43;
+            --blue: #246bfd;
+            --sky: #edf4ff;
+            --text: #243b53;
+            --muted: #627d98;
+            --line: #d9e2ec;
+            --white: #ffffff;
+            --background: #f7f9fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--white);
+            font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid rgba(217, 226, 236, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--blue);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        nav a {
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--blue);
+        }
+
+        .nav-contact {
+            padding: 9px 18px;
+            color: white;
+            background: var(--navy);
+            border-radius: 4px;
+        }
+
+        .hero {
+            min-height: 520px;
+            display: grid;
+            align-items: center;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(16, 42, 67, 0.96) 0%, rgba(16, 42, 67, 0.82) 48%, rgba(16, 42, 67, 0.38) 100%),
+                linear-gradient(135deg, #8fb1d1 0%, #c6d8ea 100%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            margin-bottom: 16px;
+            color: #a8c7ed;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+        }
+
+        .hero h1 {
+            margin-bottom: 22px;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.25;
+            letter-spacing: 0.04em;
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin-bottom: 34px;
+            color: #dce8f5;
+            font-size: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 10px 24px;
+            border: 1px solid var(--blue);
+            border-radius: 4px;
+            background: var(--blue);
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: #1658db;
+        }
+
+        .button-outline {
+            border-color: rgba(255, 255, 255, 0.65);
+            background: transparent;
+        }
+
+        .button-outline:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        section {
+            padding: 96px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 48px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 8px;
+            color: var(--blue);
+        }
+
+        .section-heading h2 {
+            margin-bottom: 14px;
+            color: var(--navy);
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.35;
+        }
+
+        .section-heading p {
+            max-width: 680px;
+            color: var(--muted);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .about-image {
+            min-height: 390px;
+            display: flex;
+            align-items: flex-end;
+            padding: 34px;
+            border-radius: 8px;
+            background:
+                linear-gradient(160deg, rgba(36, 107, 253, 0.15), rgba(16, 42, 67, 0.86)),
+                repeating-linear-gradient(90deg, #dfe9f3 0, #dfe9f3 74px, #edf3f8 74px, #edf3f8 76px);
+        }
+
+        .about-image-inner {
+            width: 82%;
+            height: 230px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 18px 40px rgba(16, 42, 67, 0.18);
+        }
+
+        .mock-line {
+            height: 10px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            background: #dbe5ef;
+        }
+
+        .mock-line.short {
+            width: 58%;
+        }
+
+        .mock-line.blue {
+            width: 42%;
+            background: var(--blue);
+        }
+
+        .about-copy h2 {
+            margin-bottom: 22px;
+            color: var(--navy);
+            font-size: 34px;
+            line-height: 1.45;
+        }
+
+        .about-copy p {
+            margin-bottom: 18px;
+            color: var(--muted);
+        }
+
+        .services {
+            background: var(--background);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            min-height: 270px;
+            padding: 34px 30px;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--blue);
+            background: white;
+        }
+
+        .service-number {
+            display: block;
+            margin-bottom: 26px;
+            color: #bcccdc;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: var(--navy);
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+        .work-card {
+            border: 1px solid var(--line);
+            background: white;
+        }
+
+        .work-preview {
+            height: 180px;
+            display: grid;
+            place-items: center;
+            background: var(--sky);
+            color: #b6c4d1;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .work-card:nth-child(2) .work-preview {
+            background: #e8eef5;
+        }
+
+        .work-card:nth-child(3) .work-preview {
+            background: #edf2ed;
+        }
+
+        .work-content {
+            padding: 24px;
+        }
+
+        .work-content h3 {
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .work-content p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .process {
+            background: var(--navy);
+        }
+
+        .process .section-heading h2,
+        .process .section-heading p {
+            color: white;
+        }
+
+        .process .section-heading .eyebrow {
+            color: #88b5ef;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .process-step {
+            position: relative;
+            padding: 38px 28px 10px 0;
+        }
+
+        .process-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            right: 18px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #88b5ef;
+        }
+
+        .process-step span {
+            display: block;
+            margin-bottom: 12px;
+            color: #88b5ef;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .process-step h3 {
+            margin-bottom: 8px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .process-step p {
+            max-width: 220px;
+            color: #bfd0e1;
+            font-size: 14px;
+        }
+
+        .contact {
+            text-align: center;
+            background: var(--sky);
+        }
+
+        .contact h2 {
+            margin-bottom: 12px;
+            color: var(--navy);
+            font-size: 36px;
+        }
+
+        .contact p {
+            margin-bottom: 28px;
+            color: var(--muted);
+        }
+
+        footer {
+            padding: 28px 0;
+            color: #b9c7d6;
+            background: #0b1f33;
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            color: white;
+            font-weight: 800;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                width: min(100% - 32px, 1120px);
+            }
+
+            .site-header {
+                height: 68px;
+            }
+
+            nav a:not(.nav-contact) {
+                display: none;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .hero-content {
+                padding: 72px 0;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            section {
+                padding: 72px 0;
+            }
+
+            .about-grid,
+            .service-grid,
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                gap: 36px;
+            }
+
+            .about-image {
+                min-height: 300px;
+            }
+
+            .about-image-inner {
+                width: 92%;
+                height: 190px;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 20px;
+            }
+
+            .process-step:not(:last-child)::after {
+                display: none;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        .work-card {
+    transition: 0.3s;
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.work-preview img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+.works-grid a {
+    display: block;
+}
+
+    </style>
+</head>
+<body>
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a class="brand" href="#top">
+                <span class="brand-mark">NW</span>
+                <span>Naruse Portfolio</span>
+            </a>
+            <nav aria-label="メインナビゲーション">
+                <a href="#about">概要</a>
+                <a href="#service">サービス</a>
+                <a href="#works">実績</a>
+                <a class="nav-contact" href="#contact">お問い合わせ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="eyebrow">WEB DESIGN &amp; DEVELOPMENT</p>
+                    <h1>企業の価値を、伝わる形に。</h1>
+                    <p>企画・デザイン・実装まで。ビジネスの目的を理解し、成果につながるWebサイトを制作します。</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#service">サービスを見る</a>
+                        <a class="button button-outline" href="#contact">無料で相談する</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-image" aria-label="Webサイト制作イメージ">
+                    <div class="about-image-inner">
+                        <div class="mock-line blue"></div>
+                        <div class="mock-line"></div>
+                        <div class="mock-line"></div>
+                        <div class="mock-line short"></div>
+                    </div>
+                </div>
+                <div class="about-copy">
+                    <p class="eyebrow">PROFILE</p>
+                    <h2>伝えるだけでなく、選ばれる理由をつくる。</h2>
+                    <p>Naruse Portfolioは、企業や個人事業主の事業課題を整理し、目的に合ったWebサイトを企画・制作します。</p>
+                    <p>見た目の美しさだけでなく、情報の分かりやすさ、操作性、スマートフォンへの対応までを一貫して考えます。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="service">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">SERVICE</p>
+                    <h2>事業成果に向けたWeb制作</h2>
+                    <p>企業の課題やフェーズに合わせて、必要なプランと機能をご提案します。</p>
+                </div>
+                <div class="service-grid">
+                    <article class="service-card">
+                        <span class="service-number">01</span>
+                        <h3>コーポレートサイト</h3>
+                        <p>企業の理念、事業、強みを分かりやすく伝え、信頼性を高める公式サイトを制作します。</p>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-number">02</span>
+                        <h3>ランディングページ</h3>
+                        <p>商品・サービスの価値を整理し、閲覧者の理解と問い合わせにつながる構成を設計します。</p>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-number">03</span>
+                        <h3>レスポンシブ対応</h3>
+                        <p>スマートフォン、タブレット、PCのあらゆる画面で快適に閲覧できる設計に対応します。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">WORKS</p>
+                    <h2>制作実績</h2>
+                    <p>目的に合わせたデザインと使いやすさを意識した制作事例です。</p>
+                </div>
+                <div class="works-grid">
+
+    <a href="https://naruse3233-collab.github.io/my-profile/" target="_blank" rel="noopener noreferrer">
+    <article class="work-card">
+        <div class="work-preview">
+            <img src="dqm-site.png" alt="プロフィールサイト" loading="lazy">
+        </div>
+        <div class="work-content">
+            <h3>プロフィールサイト</h3>
+            <p>HTML・CSSで制作した自己紹介サイト。</p>
+        </div>
+    </article>
+</a>
+
+   <a href="https://naruse3233-collab.github.io/dqm-site/" target="_blank" rel="noopener noreferrer">
+    <article class="work-card">
+        <div class="work-preview">
+            <img src="profile-site.png" alt="ドラゴンクエストモンスターズ紹介サイト" loading="lazy">
+        </div>
+        <div class="work-content">
+            <h3>ドラゴンクエストモンスターズ紹介サイト</h3>
+            <p>魅力的な世界観とコンテンツを紹介するサイト。</p>
+        </div>
+    </article>
+</a>
+
+</div>
+            </div>
+        </section>
+
+        <section class="process">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">PROCESS</p>
+                    <h2>制作の流れ</h2>
+                    <p>お客様との対話を重視し、目的がずれない制作を進めます。</p>
+                </div>
+                <div class="process-grid">
+                    <article class="process-step">
+                        <span>STEP 01</span>
+                        <h3>ヒアリング</h3>
+                        <p>事業内容、課題、目標を丁寧に確認します。</p>
+                    </article>
+                    <article class="process-step">
+                        <span>STEP 02</span>
+                        <h3>ご提案</h3>
+                        <p>目的に合った構成、デザイン方針を提案します。</p>
+                    </article>
+                    <article class="process-step">
+                        <span>STEP 03</span>
+                        <h3>制作</h3>
+                        <p>承認されたデザインをもとに実装を進めます。</p>
+                    </article>
+                    <article class="process-step">
+                        <span>STEP 04</span>
+                        <h3>公開・運用</h3>
+                        <p>最終確認後に公開し、運用を支援します。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2>Webサイト制作のご相談</h2>
+                <p>目的や課題をお聞かせください。最適な制作プランをご提案します。</p>
+                <a class="button" href="https://naruse3233-collab.github.io/my-profile/" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span class="footer-brand">Naruse Portfolio</span>
+            <span>© 2026 Naruse Portfolio. All rights reserved.</span>
+        </div>
+    </footer>
+</body>
+</html>png
